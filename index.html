@@ -94,6 +94,8 @@ body.inner #quiz{padding-top:30px}
 .qno{font-family:var(--hand);font-size:22px;line-height:1;color:var(--pink)}
 .qcard h2{font-size:clamp(22px,6.6vw,27px);line-height:1.35}
 .qcard h2 span{white-space:nowrap}
+.qsub{margin:-10px 0 0;font-size:17px;line-height:1.5;color:var(--soft);background:var(--sky2);border-radius:14px;padding:10px 14px}
+.qsub[hidden]{display:none}
 .opts{display:flex;flex-direction:column;gap:12px}
 .opt{min-height:58px;border:2.5px solid var(--ink);border-radius:18px;background:#fff;font-size:21px;padding:10px 18px;text-align:left;transition:background .15s,transform .15s}
 .opt[aria-pressed="true"]{background:var(--sun);transform:scale(1.02)}
@@ -117,6 +119,7 @@ textarea{width:100%;min-height:140px;border:2.5px solid var(--ink);border-radius
   <div class="qcard" id="qcard">
     <span class="qno" id="qno"></span>
     <h2 id="qtitle"></h2>
+    <p class="qsub" id="qsub" hidden></p>
     <div id="qbody"></div>
   </div>
   <button class="next" type="button" id="next"><span id="nextlabel">다음</span><span aria-hidden="true">→</span></button>
@@ -167,8 +170,11 @@ textarea{width:100%;min-height:140px;border:2.5px solid var(--ink);border-radius
   var FORMS={
     parent:{id:"1FAIpQLSdMh0eqZ6cZZn9qDIeWQYc2zC_lgzGWvnO_4MHH_MsRd0YFcw",ends:SCALE_P,faces:false,q:[
       ["c",967470196,"자녀의 학년을 선택해_주세요."],
-      ["s",1140914418,"학습지도(숙제·기초학습)가 자녀에게 도움이_된다."],
-      ["s",714633915,"특별활동(체험·문화·놀이 프로그램)에 만족한다."],
+      ["s",15440267,"센터에서_진행한 보호프로그램에 만족한다.","영양교육, 안전의무교육 등"],
+      ["s",1140914418,"센터에서_진행한 교육프로그램에 만족한다.","기초학습, 피아노, 미술, 바둑 등"],
+      ["s",714633915,"센터에서_진행한 문화프로그램에 만족한다.","영화관람, 요리만들기, 캠프, 연극발표회 등"],
+      ["s",2083539272,"센터에서_진행한 정서지원프로그램에 만족한다.","애니멀스쿨, 상담 등"],
+      ["s",1558497719,"센터에서_진행한 지역사회연계프로그램에 만족한다.","AI꿈키움교실, 홀몸어르신 가정방문, 물놀이, 어울림한마당 등"],
       ["s",332827885,"급식·간식이 영양 있고 위생적으로 제공된다."],
       ["s",245131014,"센터 시설과_환경이 안전하고 깨끗하다."],
       ["s",286951974,"등·하원_등 자녀의 안전_관리가 잘_이루어진다."],
@@ -180,8 +186,11 @@ textarea{width:100%;min-height:140px;border:2.5px solid var(--ink);border-radius
       ["t",714551118,"센터에서 좋았던_점이나 바라는_점을 자유롭게 적어_주세요."]]},
     kid:{id:"1FAIpQLSc-pgc_0ABo0uC-CcbgX_bbbjUVk99ii_g3nK4TPJcQGlQ0Qg",ends:SCALE_K,faces:true,q:[
       ["c",674446178,"나는 몇_학년인가요?"],
-      ["s",1575374706,"공부할_때 선생님이 잘_도와줘요."],
-      ["s",1763586290,"센터_프로그램(만들기·체험·놀이)이 재미있어요."],
+      ["s",237309293,"센터에서_한 보호프로그램이 좋았어요.","영양교육, 안전의무교육 등"],
+      ["s",1575374706,"센터에서_한 교육프로그램이 좋았어요.","기초학습, 피아노, 미술, 바둑 등"],
+      ["s",1763586290,"센터에서_한 문화프로그램이 좋았어요.","영화관람, 요리만들기, 캠프, 연극발표회 등"],
+      ["s",617277832,"센터에서_한 정서지원프로그램이 좋았어요.","애니멀스쿨, 상담 등"],
+      ["s",472896262,"센터에서_한 지역사회연계프로그램이 좋았어요.","AI꿈키움교실, 홀몸어르신 가정방문, 물놀이, 어울림한마당 등"],
       ["s",444397347,"센터 밥과_간식이 맛있어요."],
       ["s",1721520497,"센터는 깨끗하고 안전한_곳이에요."],
       ["s",1068332920,"선생님은 내_이야기를 잘_들어줘요."],
@@ -209,7 +218,7 @@ textarea{width:100%;min-height:140px;border:2.5px solid var(--ink);border-radius
     var h=$("qtitle"); h.textContent="";
     text.split(" ").forEach(function(word,wi){
       if(wi) h.appendChild(document.createTextNode(" "));
-      word.split(/(?=\()/).forEach(function(part,pi){
+      word.split(/\||(?=\()/).forEach(function(part,pi){
         if(pi) h.appendChild(document.createElement("wbr"));
         var sp=document.createElement("span"); sp.textContent=part.replace(/_/g," "); h.appendChild(sp);
       });
@@ -219,7 +228,7 @@ textarea{width:100%;min-height:140px;border:2.5px solid var(--ink);border-radius
     var f=FORMS[st.who], q=f.q[st.i], type=q[0], key=q[1], body=$("qbody"), card=$("qcard");
     clearTimeout(timer);
     $("qno").textContent=(st.i+1)+"번";
-    setTitle(q[2]);
+    setTitle(q[2]); $("qsub").textContent=q[3]||""; $("qsub").hidden=!q[3];
     $("count").textContent=(st.i+1)+" / "+f.q.length;
     $("fill").style.width=((st.i+1)/f.q.length*100)+"%";
     body.textContent=""; body.style.cssText="";
@@ -246,7 +255,7 @@ textarea{width:100%;min-height:140px;border:2.5px solid var(--ink);border-radius
       body.appendChild(row); body.appendChild(ends);
     } else {
       var ta=document.createElement("textarea"); ta.id="answer-"+key; ta.maxLength=500; ta.value=st.a[key]||"";
-      ta.setAttribute("aria-label",q[2].replace(/_/g," ")); ta.placeholder="여기에 적어 주세요";
+      ta.setAttribute("aria-label",q[2].replace(/[_|]/g," ")); ta.placeholder="여기에 적어 주세요";
       ta.oninput=function(){st.a[key]=ta.value; setNext()};
       var h=document.createElement("p"); h.className="hint"; h.textContent="쓰고 싶은 말이 없으면 건너뛰어도 돼요.";
       body.style.cssText="display:flex;flex-direction:column;gap:22px";
