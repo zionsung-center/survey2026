@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2026 시온성지역아동센터 만족도 조사</title>
+<meta name="description" content="한 해 동안 함께해 주셔서 고맙습니다. 간단한 만족도 조사에 편하게 답해 주세요.">
+<meta property="og:title" content="2026 시온성지역아동센터 만족도 조사">
+<meta property="og:description" content="간단한 만족도 조사에 편하게 답해 주세요.">
+<meta name="theme-color" content="#bfe8ff">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Do+Hyeon&family=Gaegu:wght@700&display=swap" rel="stylesheet">
+<style>
+/* 설계: 맑은 날 하늘(밝은 버전과 같은 틀). 휴대폰 한 화면에 질문 하나, 흰 카드 하나, 큰 버튼. 움직임은 해·구름·화면 넘김·마지막 색종이에만. 항상 밝은 한 가지 테마. */
+:root{color-scheme:light;--sky:#bfe8ff;--sky2:#e9f8ff;--ink:#17305c;--soft:#3f5a86;--card:#fff;--sun:#ffd23f;--pink:#d6336c;--grass:#2f9e5b;--line:#d5e6f5;
+  --display:"Do Hyeon","Apple SD Gothic Neo","Malgun Gothic",sans-serif;--hand:"Gaegu","Do Hyeon",cursive}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{background:linear-gradient(var(--sky),var(--sky2) 70%,#f4fff0) fixed;color:var(--ink);font-family:var(--display);font-size:18px;line-height:1.6;overflow-x:hidden;word-break:keep-all;overflow-wrap:anywhere}
+main{position:relative;max-width:520px;min-height:100%;margin:0 auto;padding:20px 18px 28px;display:flex;flex-direction:column}
+h1,h2{font-weight:400;margin:0;text-wrap:balance}
+button,textarea,a{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:4px solid var(--ink);outline-offset:3px}
+.screen{display:none;flex:1;flex-direction:column}
+.screen.on{display:flex;animation:in .45s cubic-bezier(.2,.9,.3,1.2) both}
+.screen.on.back{animation-name:inback}
+@keyframes in{from{opacity:0;transform:translateX(36px)}}
+@keyframes inback{from{opacity:0;transform:translateX(-36px)}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.skyart{position:fixed;inset:0;pointer-events:none;overflow:hidden}
+.sun{position:absolute;right:-22px;top:-22px;width:128px;height:128px;animation:spin 40s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.sun{transition:width .5s,height .5s,right .5s,top .5s}
+body.inner .sun{width:76px;height:76px;right:-30px;top:-30px}
+body.inner #quiz{padding-top:30px}
+.cloud{position:absolute;background:#fff;border-radius:99px;height:30px;opacity:.9;animation:drift linear infinite}
+.cloud::before,.cloud::after{content:"";position:absolute;background:#fff;border-radius:50%}
+.cloud::before{width:40px;height:40px;left:14px;top:-20px}.cloud::after{width:26px;height:26px;right:16px;top:-12px}
+.c1{width:100px;top:112px;animation-duration:70s;animation-delay:-20s}
+.c2{width:76px;top:44px;animation-duration:95s;animation-delay:-60s}
+.c3{width:88px;top:62%;animation-duration:120s;animation-delay:-90s;opacity:.6}
+@keyframes drift{from{transform:translateX(-140px)}to{transform:translateX(100vw)}}
+</style>
+<div class="skyart" aria-hidden="true">
+  <svg class="sun" viewBox="0 0 120 120"><g stroke="#ffb703" stroke-width="6" stroke-linecap="round"><path d="M60 6v14M60 100v14M6 60h14M100 60h14M22 22l10 10M88 88l10 10M98 22L88 32M32 88L22 98"/></g><circle cx="60" cy="60" r="30" fill="#ffd23f" stroke="#ffb703" stroke-width="4"/></svg>
+  <span class="cloud c1"></span><span class="cloud c2"></span><span class="cloud c3"></span>
+</div>
+
+<main>
+
+<style>
+#intro{justify-content:center;gap:22px;padding:56px 0 8px}
+.eyebrow{font-family:var(--hand);font-size:21px;line-height:1.3;margin:0}
+#intro h1{font-size:clamp(44px,13.5vw,68px);line-height:1.08;color:#fff;-webkit-text-stroke:7px #000;paint-order:stroke fill}
+#intro h1 em{font-style:normal;color:var(--sun)}
+.lead{margin:0;font-size:17px}
+.pick{display:flex;flex-direction:column;gap:14px;margin-top:6px}
+.big{display:flex;flex-direction:column;align-items:flex-start;gap:2px;width:100%;text-align:left;background:var(--card);border:3px solid var(--ink);border-radius:24px;padding:18px 22px;box-shadow:0 7px 0 var(--ink);transition:transform .12s,box-shadow .12s}
+.big:active{transform:translateY(5px);box-shadow:0 2px 0 var(--ink)}
+.big small{font-family:var(--hand);font-size:20px;line-height:1.2;color:var(--pink)}
+.big.kid small{color:#a15c00}
+.big strong{font-weight:400;font-size:30px;line-height:1.2;display:flex;justify-content:space-between;width:100%}
+.big strong span{color:var(--pink)}.big.kid strong span{color:#e08a00}
+#intro .big:nth-child(1){animation:pop .5s .15s both}#intro .big:nth-child(2){animation:pop .5s .28s both}
+@keyframes pop{from{opacity:0;transform:translateY(18px) scale(.96)}}
+.foot{margin-top:auto;padding-top:22px;color:var(--soft);font-size:15px;text-align:center}
+</style>
+<section class="screen on" id="intro">
+  <p class="eyebrow">2026 시온성지역아동센터 만족도 조사</p>
+  <h1>올해 우리 센터,<br><em>어떠셨나요?</em></h1>
+  <p class="lead">한 해 동안 함께해 주셔서 고맙습니다. 간단한 만족도 조사에 편하게 답해 주세요.</p>
+  <div class="pick">
+    <button class="big" type="button" id="start-parent"><small>어머니, 아버지, 보호자님은</small><strong>보호자용 설문 <span aria-hidden="true">→</span></strong></button>
+    <button class="big kid" type="button" id="start-kid"><small>센터에 다니는 친구들은</small><strong>아동용 설문 <span aria-hidden="true">→</span></strong></button>
+  </div>
+  <p class="foot">시온성지역아동센터 · 문의 061-278-6672</p>
+</section>
+
+<style>
+.bar{display:flex;align-items:center;gap:12px;padding:6px 0 18px}
+.backbtn{flex:none;width:46px;height:46px;border-radius:50%;border:2.5px solid var(--ink);background:var(--card);font-size:22px;line-height:1}
+.track{flex:1;height:14px;background:#fff;border:2.5px solid var(--ink);border-radius:99px;overflow:hidden}
+.fill{height:100%;width:0;background:var(--sun);border-radius:99px;transition:width .45s cubic-bezier(.2,.9,.3,1)}
+.count{flex:none;font-size:17px;font-variant-numeric:tabular-nums;min-width:52px;text-align:right}
+.qcard{background:var(--card);border-radius:28px;padding:26px 22px 24px;display:flex;flex-direction:column;gap:22px;box-shadow:0 10px 30px rgba(23,48,92,.12)}
+.qcard.swap{animation:in .4s cubic-bezier(.2,.9,.3,1.15) both}
+.qcard.swap.back{animation-name:inback}
+.qno{font-family:var(--hand);font-size:22px;line-height:1;color:var(--pink)}
+.qcard h2{font-size:clamp(22px,6.6vw,27px);line-height:1.35}
+.qcard h2 span{white-space:nowrap}
+.opts{display:flex;flex-direction:column;gap:12px}
+.opt{min-height:58px;border:2.5px solid var(--ink);border-radius:18px;background:#fff;font-size:21px;padding:10px 18px;text-align:left;transition:background .15s,transform .15s}
+.opt[aria-pressed="true"]{background:var(--sun);transform:scale(1.02)}
+.scale{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
+.dot{aspect-ratio:1;border-radius:50%;border:2.5px solid var(--ink);background:#fff;font-size:24px;padding:0;display:grid;place-items:center;transition:background .15s,transform .2s cubic-bezier(.2,1.6,.4,1)}
+.dot svg{width:70%;height:70%}
+.dot[aria-pressed="true"]{background:var(--sun);transform:scale(1.14)}
+.ends{display:flex;justify-content:space-between;font-size:15px;color:var(--soft);margin-top:-10px}
+textarea{width:100%;min-height:140px;border:2.5px solid var(--ink);border-radius:18px;padding:14px 16px;font-size:19px;line-height:1.5;resize:vertical;background:#fff}
+.hint{font-size:15px;color:var(--soft);margin:-12px 0 0}
+.next{margin-top:18px;min-height:60px;border:0;border-radius:99px;background:var(--ink);color:#fff;font-size:22px;padding:14px 24px;display:flex;justify-content:space-between;align-items:center;transition:opacity .2s,transform .12s}
+.next:active{transform:scale(.98)}
+.next[disabled]{opacity:.35;cursor:default}
+</style>
+<section class="screen" id="quiz" aria-live="polite">
+  <div class="bar">
+    <button class="backbtn" type="button" id="back" aria-label="이전으로">←</button>
+    <div class="track" aria-hidden="true"><div class="fill" id="fill"></div></div>
+    <span class="count" id="count"></span>
+  </div>
+  <div class="qcard" id="qcard">
+    <span class="qno" id="qno"></span>
+    <h2 id="qtitle"></h2>
+    <div id="qbody"></div>
+  </div>
+  <button class="next" type="button" id="next"><span id="nextlabel">다음</span><span aria-hidden="true">→</span></button>
+</section>
+
+<style>
+#send,#done{justify-content:center;gap:20px;text-align:center}
+#send h2,#done h2{font-size:44px;line-height:1.15;color:#fff;-webkit-text-stroke:6px #000;paint-order:stroke fill}
+.panel{background:var(--card);border-radius:28px;padding:26px 22px;display:flex;flex-direction:column;gap:16px;box-shadow:0 10px 30px rgba(23,48,92,.12)}
+.panel p{margin:0}
+.submit{border:0;width:100%;cursor:pointer;display:flex;justify-content:center;align-items:center;gap:10px;min-height:66px;border-radius:99px;background:var(--pink);color:#fff;text-decoration:none;font-size:25px;box-shadow:0 6px 0 #8f1f47;transition:transform .12s,box-shadow .12s;animation:nudge 2.2s 1s ease-in-out infinite}
+.submit:active{transform:translateY(4px);box-shadow:0 2px 0 #8f1f47}
+@keyframes nudge{0%,80%,100%{transform:none}88%{transform:scale(1.04)}}
+.small{font-size:15px;color:var(--soft)}
+.submit[disabled]{opacity:.6;animation:none}
+#fallback{color:var(--pink);font-size:17px;min-height:44px;display:grid;place-items:center}
+#fallback[hidden]{display:none}
+.ghost{background:none;border:0;text-decoration:underline;font-size:17px;color:var(--soft);min-height:44px}
+#done .check{width:110px;height:110px;margin:0 auto;animation:pop .6s cubic-bezier(.2,1.6,.4,1) both}
+#confetti{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}
+</style>
+<section class="screen" id="send">
+  <h2>다 됐어요!</h2>
+  <div class="panel">
+    <p id="sendsum"></p>
+    <button class="submit" type="button" id="submit"><span id="submitlabel">제출하기</span> <span aria-hidden="true">→</span></button>
+    <p class="small" id="sendnote">누르면 바로 제출됩니다.</p>
+    <a class="small" id="fallback" href="#" target="_blank" rel="noopener" hidden>구글 설문지에서 직접 제출하기</a>
+  </div>
+  <button class="ghost" type="button" id="edit">답을 다시 볼래요</button>
+</section>
+
+<section class="screen" id="done">
+  <svg class="check" viewBox="0 0 120 120" role="img" aria-label="완료"><circle cx="60" cy="60" r="52" fill="#ffd23f" stroke="#17305c" stroke-width="5"/><path d="M36 62l16 16 32-34" fill="none" stroke="#17305c" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  <h2>고맙습니다!</h2>
+  <div class="panel">
+    <p>보내 주신 의견은 더 좋은 센터를 만드는 데 쓰겠습니다.</p>
+  </div>
+  <button class="ghost" type="button" id="home">처음으로</button>
+</section>
+
+</main>
+<canvas id="confetti" aria-hidden="true"></canvas>
+
+<script>
+(function(){
+  var SCALE_P=["매우 불만족","매우 만족"], SCALE_K=["전혀 아니에요","정말 그래요"], GRADES=["초등 1~3학년","초등 4~6학년","중학생"];
+  var FORMS={
+    parent:{id:"1FAIpQLSdMh0eqZ6cZZn9qDIeWQYc2zC_lgzGWvnO_4MHH_MsRd0YFcw",ends:SCALE_P,faces:false,q:[
+      ["c",967470196,"자녀의 학년을 선택해_주세요."],
+      ["s",1140914418,"학습지도(숙제·기초학습)가 자녀에게 도움이_된다."],
+      ["s",714633915,"특별활동(체험·문화·놀이 프로그램)에 만족한다."],
+      ["s",332827885,"급식·간식이 영양 있고 위생적으로 제공된다."],
+      ["s",245131014,"센터 시설과_환경이 안전하고 깨끗하다."],
+      ["s",286951974,"등·하원_등 자녀의 안전_관리가 잘_이루어진다."],
+      ["s",902044137,"선생님들이 자녀를 존중하고 따뜻하게_대한다."],
+      ["s",21248544,"자녀의 생활·학습_상황을 안내받고 상담할_기회가 충분하다."],
+      ["s",1967033327,"센터_이용에 전반적으로 만족한다."],
+      ["t",860061875,"올해 센터에서 했던 프로그램_중에 가장_기억에 남았거나 좋았던_프로그램을 적어_주세요."],
+      ["t",842396870,"2027년에 진행했으면_하는 프로그램이나 학습이 있다면 적어_주세요."],
+      ["t",714551118,"센터에서 좋았던_점이나 바라는_점을 자유롭게 적어_주세요."]]},
+    kid:{id:"1FAIpQLSc-pgc_0ABo0uC-CcbgX_bbbjUVk99ii_g3nK4TPJcQGlQ0Qg",ends:SCALE_K,faces:true,q:[
+      ["c",674446178,"나는 몇_학년인가요?"],
+      ["s",1575374706,"공부할_때 선생님이 잘_도와줘요."],
+      ["s",1763586290,"센터_프로그램(만들기·체험·놀이)이 재미있어요."],
+      ["s",444397347,"센터 밥과_간식이 맛있어요."],
+      ["s",1721520497,"센터는 깨끗하고 안전한_곳이에요."],
+      ["s",1068332920,"선생님은 내_이야기를 잘_들어줘요."],
+      ["s",1838102246,"힘든_일이 있을_때 선생님께 말할_수_있어요."],
+      ["s",1511170015,"센터에서 친구들과 사이좋게_지내요."],
+      ["s",502520346,"나는 센터에 오는_게 좋아요."],
+      ["t",1353955943,"올해 센터에서 했던 프로그램_중에 가장_기억에 남거나 좋았던_프로그램은 무엇인가요?"],
+      ["t",2064923157,"2027년에 해보고_싶은 프로그램이나 배우고_싶은 공부가 있으면 적어_주세요."],
+      ["t",1142939844,"센터에서 제일_좋은_점이나 바꾸고_싶은_점을 자유롭게 적어_주세요."]]}
+  };
+  var $=function(id){return document.getElementById(id)};
+  var st={who:null,i:0,a:{}}, timer=null;
+
+  function show(id,back){
+    ["intro","quiz","send","done"].forEach(function(s){$(s).classList.remove("on","back")});
+    var el=$(id); if(back) el.classList.add("back"); el.classList.add("on");
+    document.body.classList.toggle("inner",id!=="intro");
+    window.scrollTo(0,0);
+  }
+  function face(n){ // n 1..5: 입꼬리가 점점 올라가는 얼굴
+    var c=(n-3)*5;
+    return '<svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="14" cy="16" r="2.6" fill="#17305c"/><circle cx="26" cy="16" r="2.6" fill="#17305c"/><path d="M12 '+(27-c/2)+' Q20 '+(27+c)+' 28 '+(27-c/2)+'" fill="none" stroke="#17305c" stroke-width="2.8" stroke-linecap="round"/></svg>';
+  }
+  function setTitle(text){ // 낱말 단위로만 줄이 바뀌게: 낱말(그리고 괄호 묶음)을 한 덩어리로 묶는다
+    var h=$("qtitle"); h.textContent="";
+    text.split(" ").forEach(function(word,wi){
+      if(wi) h.appendChild(document.createTextNode(" "));
+      word.split(/(?=\()/).forEach(function(part,pi){
+        if(pi) h.appendChild(document.createElement("wbr"));
+        var sp=document.createElement("span"); sp.textContent=part.replace(/_/g," "); h.appendChild(sp);
+      });
+    });
+  }
+  function render(back){
+    var f=FORMS[st.who], q=f.q[st.i], type=q[0], key=q[1], body=$("qbody"), card=$("qcard");
+    clearTimeout(timer);
+    $("qno").textContent=(st.i+1)+"번";
+    setTitle(q[2]);
+    $("count").textContent=(st.i+1)+" / "+f.q.length;
+    $("fill").style.width=((st.i+1)/f.q.length*100)+"%";
+    body.textContent=""; body.style.cssText="";
+    if(type==="c"){
+      var box=document.createElement("div"); box.className="opts";
+      GRADES.forEach(function(g){
+        var b=document.createElement("button"); b.type="button"; b.className="opt"; b.textContent=g;
+        b.setAttribute("aria-pressed",st.a[key]===g?"true":"false");
+        b.onclick=function(){pick(key,g,box,b)}; box.appendChild(b);
+      }); body.appendChild(box);
+    } else if(type==="s"){
+      var row=document.createElement("div"); row.className="scale";
+      for(var n=1;n<=5;n++){(function(n){
+        var b=document.createElement("button"); b.type="button"; b.className="dot";
+        b.setAttribute("aria-label",n+"점"+(n===1?" "+f.ends[0]:n===5?" "+f.ends[1]:""));
+        if(f.faces) b.innerHTML=face(n); else b.textContent=n;
+        b.setAttribute("aria-pressed",st.a[key]===String(n)?"true":"false");
+        b.onclick=function(){pick(key,String(n),row,b)}; row.appendChild(b);
+      })(n);}
+      var ends=document.createElement("div"); ends.className="ends";
+      var l=document.createElement("span"), r=document.createElement("span"); l.textContent=f.ends[0]; r.textContent=f.ends[1];
+      ends.appendChild(l); ends.appendChild(r);
+      body.style.cssText="display:flex;flex-direction:column;gap:22px";
+      body.appendChild(row); body.appendChild(ends);
+    } else {
+      var ta=document.createElement("textarea"); ta.id="answer-"+key; ta.maxLength=500; ta.value=st.a[key]||"";
+      ta.setAttribute("aria-label",q[2].replace(/_/g," ")); ta.placeholder="여기에 적어 주세요";
+      ta.oninput=function(){st.a[key]=ta.value; setNext()};
+      var h=document.createElement("p"); h.className="hint"; h.textContent="쓰고 싶은 말이 없으면 건너뛰어도 돼요.";
+      body.style.cssText="display:flex;flex-direction:column;gap:22px";
+      body.appendChild(ta); body.appendChild(h);
+    }
+    setNext();
+    card.classList.remove("swap","back"); void card.offsetWidth;
+    if(back) card.classList.add("back"); card.classList.add("swap");
+  }
+  function setNext(){
+    var q=FORMS[st.who].q[st.i], v=(st.a[q[1]]||"").trim(), last=st.i===FORMS[st.who].q.length-1;
+    $("next").disabled=q[0]!=="t"&&!v;
+    $("nextlabel").textContent=q[0]==="t"&&!v?(last?"건너뛰고 마치기":"건너뛰기"):(last?"마치기":"다음");
+  }
+  function pick(key,val,box,btn){
+    st.a[key]=val;
+    [].forEach.call(box.children,function(c){c.setAttribute("aria-pressed","false")});
+    btn.setAttribute("aria-pressed","true"); setNext();
+    clearTimeout(timer); timer=setTimeout(go,420,1);
+  }
+  function go(d){
+    var n=FORMS[st.who].q.length;
+    if(d<0&&st.i===0){show("intro",true);return}
+    if(d>0&&st.i===n-1){toSend();return}
+    st.i+=d; render(d<0);
+  }
+  function toSend(){
+    var f=FORMS[st.who], parts=[], done=0;
+    f.q.forEach(function(q){var v=(st.a[q[1]]||"").trim(); if(v){done++; parts.push("entry."+q[1]+"="+encodeURIComponent(v))}});
+    st.url="https://docs.google.com/forms/d/e/"+f.id+"/formResponse"; st.body=parts.join("&");
+    $("fallback").href="https://docs.google.com/forms/d/e/"+f.id+"/viewform?usp=pp_url&"+st.body; $("fallback").hidden=true;
+    $("submit").disabled=false; $("submitlabel").textContent="제출하기"; $("sendnote").textContent="누르면 바로 제출됩니다.";
+    $("sendsum").textContent=f.q.length+"문항 중 "+done+"문항에 답했어요. 아래 버튼을 눌러 보내 주세요.";
+    show("send");
+  }
+  function start(who){ if(st.who!==who){st={who:who,i:0,a:{}}} else st.i=0; show("quiz"); render(); }
+
+  $("start-parent").onclick=function(){start("parent")};
+  $("start-kid").onclick=function(){start("kid")};
+  $("back").onclick=function(){go(-1)};
+  $("next").onclick=function(){go(1)};
+  $("edit").onclick=function(){show("quiz",true); render(true)};
+  $("home").onclick=function(){st={who:null,i:0,a:{}}; show("intro",true)};
+  $("submit").onclick=function(){
+    var btn=$("submit"); if(btn.disabled) return;
+    btn.disabled=true; $("submitlabel").textContent="보내는 중…";
+    // 구글 설문지로 화면 이동 없이 전송한다. 응답 내용은 읽을 수 없지만(no-cors) 전송 실패는 잡힌다.
+    fetch(st.url,{method:"POST",mode:"no-cors",headers:{"Content-Type":"application/x-www-form-urlencoded"},body:st.body})
+      .then(function(){ st.a={}; show("done"); party(); })
+      .catch(function(){
+        btn.disabled=false; $("submitlabel").textContent="다시 제출하기";
+        $("sendnote").textContent="전송하지 못했어요. 인터넷 연결을 확인하고 다시 눌러 주세요. 계속 안 되면 아래 링크로 제출할 수 있어요.";
+        $("fallback").hidden=false;
+      });
+  };
+
+  function party(){
+    if(window.matchMedia("(prefers-reduced-motion:reduce)").matches) return;
+    var cv=$("confetti"), x=cv.getContext("2d"), W=cv.width=innerWidth, H=cv.height=innerHeight;
+    var cols=["#ffd23f","#d6336c","#2f9e5b","#4dabf7","#ffffff"], ps=[], t0=performance.now();
+    for(var i=0;i<90;i++) ps.push({x:Math.random()*W,y:-20-Math.random()*H*.5,r:5+Math.random()*6,vy:2+Math.random()*3,vx:-1+Math.random()*2,a:Math.random()*6,c:cols[i%5]});
+    (function tick(t){
+      x.clearRect(0,0,W,H);
+      ps.forEach(function(p){p.y+=p.vy;p.x+=p.vx+Math.sin((t+p.a*300)/400);p.a+=.08;
+        x.save();x.translate(p.x,p.y);x.rotate(p.a);x.fillStyle=p.c;x.fillRect(-p.r,-p.r/2,p.r*2,p.r);x.restore();});
+      if(t-t0<4500) requestAnimationFrame(tick); else x.clearRect(0,0,W,H);
+    })(t0);
+  }
+})();
+</script>
+</body>
+</html>
